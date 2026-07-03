@@ -4,12 +4,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Build') {
             steps {
                 sh 'mvn clean package'
@@ -27,11 +21,10 @@ pipeline {
                 sh '''
                 docker rm -f hello-jenkins || true
                 docker run -d \
-                  --name hello-jenkins \
-                  hello-jenkins:latest
+                    --name hello-jenkins \
+                    hello-jenkins:latest
                 '''
             }
         }
-
     }
 }
